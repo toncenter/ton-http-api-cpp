@@ -16,6 +16,19 @@ inline schemas::v2::MasterchainInfo Convert(const tonlib_api::blocks_getMasterch
   return result;
 }
 
+inline schemas::v2::MasterchainInfoExt Convert(const tonlib_api::blocks_getMasterchainInfoExt::ReturnType& value) {
+  schemas::v2::MasterchainInfoExt result;
+  result.mode = value->mode_;
+  result.version = value->version_;
+  result.capabilities = value->capabilities_;
+  result.last = Convert(value->last_);
+  result.last_utime = value->last_utime_;
+  result.now = value->now_;
+  result.state_root_hash = types::ton_hash{value->state_root_hash_};
+  result.init = Convert(value->init_);
+  return result;
+}
+
 inline schemas::v2::BlockSignature Convert(const tonlib_api::object_ptr<tonlib_api::blocks_signature>& value) {
   schemas::v2::BlockSignature result;
   result.node_id_short = types::ton_hash{value->node_id_short_.as_slice().str()};

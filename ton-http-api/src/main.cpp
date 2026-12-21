@@ -24,6 +24,7 @@
 #include "handlers/blocks/GetBlockHeaderHandler.h"
 #include "handlers/blocks/GetConsensusBlockHandler.h"
 #include "handlers/blocks/GetMasterchainBlockSignaturesHandler.h"
+#include "handlers/blocks/GetMasterchainInfoExtHandler.h"
 #include "handlers/blocks/GetMasterchainInfoHandler.h"
 #include "handlers/blocks/GetOutMsgQueueSizeHandler.h"
 #include "handlers/blocks/GetShardBlockProofHandler.h"
@@ -94,6 +95,7 @@ int main(int argc, char* argv[]) {
 
   // blocks
   component_list.Append<ton_http::handlers::GetMasterchainInfoHandler>();
+  component_list.Append<ton_http::handlers::GetMasterchainInfoExtHandler>();
   component_list.Append<ton_http::handlers::GetMasterchainBlockSignaturesHandler>();
   component_list.Append<ton_http::handlers::GetShardBlockProofHandler>();
   component_list.Append<ton_http::handlers::GetConsensusBlockHandler>();

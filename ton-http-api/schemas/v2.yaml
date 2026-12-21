@@ -748,6 +748,65 @@ paths:
       security:
         - APIKeyHeader: [ ]
         - APIKeyQuery: [ ]
+  /api/v2/getMasterchainInfoExt:
+    get:
+      tags:
+        - blocks
+      summary: Get Extended Masterchain Info
+      description: >-
+        Returns the masterchain block and state root together with the block time,
+        liteserver time, protocol version, and capabilities.
+      operationId: getMasterchainInfoExt_get
+      parameters:
+        - name: mode
+          in: query
+          required: false
+          description: >-
+            Use `0` for the latest liteserver state or `1` for the shard client's masterchain state.
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            maximum: 1
+            default: 0
+      responses:
+        200:
+          description: Extended masterchain information from the selected liteserver.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TonlibResponse'
+        default:
+          $ref: '#/components/responses/default'
+      security:
+        - APIKeyHeader: [ ]
+        - APIKeyQuery: [ ]
+    post:
+      tags:
+        - rpc
+      summary: Get Extended Masterchain Info
+      description: >-
+        Returns the masterchain block and state root together with the block time,
+        liteserver time, protocol version, and capabilities.
+      operationId: getMasterchainInfoExt_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasterchainInfoExtRequest'
+        required: true
+      responses:
+        200:
+          description: Extended masterchain information from the selected liteserver.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TonlibResponse'
+        default:
+          $ref: '#/components/responses/default'
+      security:
+        - APIKeyHeader: [ ]
+        - APIKeyQuery: [ ]
   /api/v2/getMasterchainBlockSignatures:
     get:
       tags:
@@ -2299,6 +2358,18 @@ components:
           description: Masterchain block for root discovery and every resolver call. Defaults to current state.
     MasterchainInfoRequest:
       $ref: '#/components/schemas/EmptyRequest'
+    MasterchainInfoExtRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        mode:
+          description: >-
+            Use `0` for the latest liteserver state or `1` for the shard client's masterchain state.
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 1
+          default: 0
     MasterchainBlockSignaturesRequest:
       $ref: '#/components/schemas/SeqnoRequest'
     ShardBlockProofRequest:
@@ -3195,230 +3266,6 @@ components:
         - seqno
         - unlocked_balance
         - config
-    PChanConfig:
-      type: object
-      additionalProperties: false
-      properties:
-        '@type':
-          description: >-
-            TonLib type identifier for payment channel configuration.
-          type: string
-          enum:
-            - pchan.config
-          default: pchan.config
-        alice_public_key:
-          description: >-
-            Alice's Ed25519 public key for signing channel operations.
-          type: string
-        alice_address:
-          description: >-
-            Alice's on-chain wallet address.
-          $ref: '#/components/schemas/AccountAddress'
-        bob_public_key:
-          description: >-
-            Bob's Ed25519 public key for signing channel operations.
-          type: string
-        bob_address:
-          description: >-
-            Bob's on-chain wallet address.
-          $ref: '#/components/schemas/AccountAddress'
-        init_timeout:
-          description: >-
-            Maximum seconds allowed to complete channel initialization before it expires.
-          type: integer
-          format: int32
-        close_timeout:
-          description: >-
-            Maximum seconds allowed to complete cooperative channel closure.
-          type: integer
-          format: int32
-        channel_id:
-          description: >-
-            Unique numeric identifier for this payment channel.
-          type: integer
-          format: int64
-      required:
-        - '@type'
-        - alice_public_key
-        - alice_address
-        - bob_public_key
-        - bob_address
-        - init_timeout
-        - close_timeout
-        - channel_id
-    PChanStateInit:
-      type: object
-      additionalProperties: false
-      properties:
-        '@type':
-          description: >-
-            TonLib type identifier for payment channels in the initialization phase.
-          type: string
-          enum:
-            - pchan.stateInit
-          default: pchan.stateInit
-        signed_A:
-          description: >-
-            Returns `true` if Alice has signed the initialization; otherwise `false`.
-          type: boolean
-        signed_B:
-          description: >-
-            Returns `true` if Bob has signed the initialization; otherwise `false`.
-          type: boolean
-        min_A:
-          description: >-
-            Minimum deposit required from Alice, in nanotons.
-          type: integer
-          format: int64
-        min_B:
-          description: >-
-            Minimum deposit required from Bob, in nanotons.
-          type: integer
-          format: int64
-        expire_at:
-          description: >-
-            Unix timestamp when the initialization offer expires.
-          type: integer
-          format: int64
-        A:
-          description: >-
-            Alice's deposited amount in nanotons.
-          type: integer
-          format: int64
-        B:
-          description: >-
-            Bob's deposited amount in nanotons.
-          type: integer
-          format: int64
-      required:
-        - '@type'
-        - signed_A
-        - signed_B
-        - min_A
-        - min_B
-        - expire_at
-        - A
-        - B
-    PChanStateClose:
-      type: object
-      additionalProperties: false
-      properties:
-        '@type':
-          description: >-
-            TonLib type identifier for payment channels in the closing phase.
-          type: string
-          enum:
-            - pchan.stateClose
-          default: pchan.stateClose
-        signed_A:
-          description: >-
-            Returns `true` if Alice has signed the close proposal; otherwise `false`.
-          type: boolean
-        signed_B:
-          description: >-
-            Returns `true` if Bob has signed the close proposal; otherwise `false`.
-          type: boolean
-        min_A:
-          description: >-
-            Minimum guaranteed payout for Alice, in nanotons.
-          type: integer
-          format: int64
-        min_B:
-          description: >-
-            Minimum guaranteed payout for Bob, in nanotons.
-          type: integer
-          format: int64
-        expire_at:
-          description: >-
-            Unix timestamp when the close proposal expires.
-          type: integer
-          format: int64
-        A:
-          description: >-
-            Alice's final balance in nanotons.
-          type: integer
-          format: int64
-        B:
-          description: >-
-            Bob's final balance in nanotons.
-          type: integer
-          format: int64
-      required:
-        - '@type'
-        - signed_A
-        - signed_B
-        - min_A
-        - min_B
-        - expire_at
-        - A
-        - B
-    PChanStatePayout:
-      type: object
-      additionalProperties: false
-      properties:
-        '@type':
-          description: >-
-            TonLib type identifier for payment channels in the payout phase.
-          type: string
-          enum:
-            - pchan.statePayout
-          default: pchan.statePayout
-        A:
-          description: >-
-            Alice's payout amount in nanotons.
-          type: integer
-          format: int64
-        B:
-          description: >-
-            Bob's payout amount in nanotons.
-          type: integer
-          format: int64
-      required:
-        - '@type'
-        - A
-        - B
-    PChanState:
-      oneOf:
-        - $ref: '#/components/schemas/PChanStateInit'
-        - $ref: '#/components/schemas/PChanStateClose'
-        - $ref: '#/components/schemas/PChanStatePayout'
-      discriminator:
-        propertyName: '@type'
-        mapping:
-          'pchan.stateInit': '#/components/schemas/PChanStateInit'
-          'pchan.stateClose': '#/components/schemas/PChanStateClose'
-          'pchan.statePayout': '#/components/schemas/PChanStatePayout'
-    AccountStatePChan:
-      description: >-
-        Payment channel contract state. Identified by `@type: pchan.accountState`. Used for
-        off-chain payment channels between two parties.
-      type: object
-      additionalProperties: false
-      properties:
-        '@type':
-          description: >-
-            TonLib type identifier for payment channel contracts.
-          type: string
-          enum:
-            - pchan.accountState
-          default: pchan.accountState
-        config:
-          description: >-
-            Payment channel configuration (parties, timeouts, keys).
-          $ref: '#/components/schemas/PChanConfig'
-        state:
-          description: >-
-            Current payment channel state (init, close, or payout phase).
-          $ref: '#/components/schemas/PChanState'
-        description:
-          description: >-
-            Human-readable payment channel description.
-          type: string
-      required:
-        - '@type'
-        - config
-        - state
-        - description
     AccountStateUninited:
       description: >-
         Account exists on-chain but has no deployed contract. Identified by `@type:
@@ -3447,7 +3294,6 @@ components:
         - $ref: '#/components/schemas/AccountStateWalletHighloadV2'
         - $ref: '#/components/schemas/AccountStateDns'
         - $ref: '#/components/schemas/AccountStateRWallet'
-        - $ref: '#/components/schemas/AccountStatePChan'
         - $ref: '#/components/schemas/AccountStateUninited'
       discriminator:
         propertyName: '@type'
@@ -3459,7 +3305,6 @@ components:
           'wallet.highload.v2.accountState': '#/components/schemas/AccountStateWalletHighloadV2'
           'dns.accountState': '#/components/schemas/AccountStateDns'
           'rwallet.accountState': '#/components/schemas/AccountStateRWallet'
-          'pchan.accountState': '#/components/schemas/AccountStatePChan'
           'uninited.accountState': '#/components/schemas/AccountStateUninited'
     TokenContentDict:
       type: object
@@ -4565,6 +4410,7 @@ components:
         - $ref: '#/components/schemas/NftItemData'
         - $ref: '#/components/schemas/DnsResolved'
         - $ref: '#/components/schemas/MasterchainInfo'
+        - $ref: '#/components/schemas/MasterchainInfoExt'
         - $ref: '#/components/schemas/BlockSignatures'
         - $ref: '#/components/schemas/BlockSignaturesSimplex'
         - $ref: '#/components/schemas/ShardBlockProof'
@@ -4600,6 +4446,7 @@ components:
           'ext.tokens.nftItemData': '#/components/schemas/NftItemData'
           'dns.resolved': '#/components/schemas/DnsResolved'
           'blocks.masterchainInfo': '#/components/schemas/MasterchainInfo'
+          'blocks.masterchainInfoExt': '#/components/schemas/MasterchainInfoExt'
           'blocks.blockSignatures': '#/components/schemas/BlockSignatures'
           'blocks.blockSignatures.simplex': '#/components/schemas/BlockSignaturesSimplex'
           'blocks.shardBlockProof': '#/components/schemas/ShardBlockProof'
@@ -5045,6 +4892,52 @@ components:
       required:
         - '@type'
         - last
+        - state_root_hash
+        - init
+    MasterchainInfoExt:
+      type: object
+      additionalProperties: false
+      description: Masterchain state and protocol information from the responding liteserver.
+      properties:
+        '@type':
+          type: string
+          enum:
+            - blocks.masterchainInfoExt
+          default: blocks.masterchainInfoExt
+        mode:
+          type: integer
+          format: int32
+          description: State selection mode used by the liteserver.
+        version:
+          type: integer
+          format: int32
+          description: Liteserver protocol version.
+        capabilities:
+          type: string
+          x-usrv-cpp-type: 'std::int64_t'
+          description: Liteserver capability bitmask encoded as a decimal string.
+        last:
+          $ref: '#/components/schemas/TonBlockIdExt'
+        last_utime:
+          type: integer
+          format: int64
+          description: Unix timestamp of the masterchain block in `last`.
+        now:
+          type: integer
+          format: int64
+          description: Unix timestamp reported by the liteserver.
+        state_root_hash:
+          $ref: '#/components/schemas/TonHash'
+        init:
+          $ref: '#/components/schemas/TonBlockIdExt'
+      required:
+        - '@type'
+        - mode
+        - version
+        - capabilities
+        - last
+        - last_utime
+        - now
         - state_root_hash
         - init
     BlockSignatures:

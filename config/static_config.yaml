@@ -210,6 +210,13 @@ components_manager:
       cache_size: 1
       cache_ways: 1
       cache_ttl: 1s
+    handler-GetMasterchainInfoExt:
+      path: /api/v2/getMasterchainInfoExt
+      method: GET,POST
+      cache_enabled: true
+      cache_size: 2
+      cache_ways: 1
+      cache_ttl: 1s
     handler-GetMasterchainBlockSignatures:
       path: /api/v2/getMasterchainBlockSignatures
       method: GET,POST

@@ -14,7 +14,7 @@
 namespace ton_http::handlers {
 namespace {
 
-constexpr std::array<std::string_view, 38> kAllowedMethods = {
+constexpr std::array<std::string_view, 39> kAllowedMethods = {
   "detectAddress",
   "detectHash",
   "packAddress",
@@ -28,6 +28,7 @@ constexpr std::array<std::string_view, 38> kAllowedMethods = {
   "getTokenData",
   "dnsResolve",
   "getMasterchainInfo",
+  "getMasterchainInfoExt",
   "getMasterchainBlockSignatures",
   "getShardBlockProof",
   "getConsensusBlock",

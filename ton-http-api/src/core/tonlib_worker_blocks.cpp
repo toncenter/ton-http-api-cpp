@@ -16,6 +16,16 @@ td::Result<tonlib_api::blocks_getMasterchainInfo::ReturnType> TonlibWorker::getM
   };
   return send_request_function(std::move(request), true);
 }
+td::Result<tonlib_api::blocks_getMasterchainInfoExt::ReturnType> TonlibWorker::getMasterchainInfoExt(
+  std::int32_t mode, multiclient::SessionPtr session
+) const {
+  auto request = multiclient::RequestFunction<tonlib_api::blocks_getMasterchainInfoExt>{
+    .parameters = {.mode = multiclient::RequestMode::Single},
+    .request_creator = [mode] { return tonlib_api::make_object<tonlib_api::blocks_getMasterchainInfoExt>(mode); },
+    .session = session
+  };
+  return send_request_function(std::move(request), true);
+}
 td::Result<tonlib_api::blocks_getMasterchainBlockSignatures::ReturnType> TonlibWorker::getMasterchainBlockSignatures(
   std::int32_t seqno, multiclient::SessionPtr session
 ) const {

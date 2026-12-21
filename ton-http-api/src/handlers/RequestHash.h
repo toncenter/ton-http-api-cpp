@@ -38,6 +38,7 @@ inline constexpr bool kIsRequestAggregate = kIsOneOf<
   schemas::v2::EstimateFeeRequest,
   schemas::v2::LibrariesRequest,
   schemas::v2::LookupBlockRequest,
+  schemas::v2::MasterchainInfoExtRequest,
   schemas::v2::SeqnoRequest,
   schemas::v2::RunGetMethodRequest,
   schemas::v2::RunGetMethodStdRequest,

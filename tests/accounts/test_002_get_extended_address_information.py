@@ -29,14 +29,17 @@ def test_empty_address(api_method_call):
 
 
 ZERO_ADDRESS = '-1:0000000000000000000000000000000000000000000000000000000000000000'
-@pytest.mark.parametrize("address", [ZERO_ADDRESS])
+PAYMENT_CHANNEL_ADDRESS = '0:1748083DA0468FE89CF6C9298B35D355E1FD624DF1EECA826B869CDF2C59D718'
+@pytest.mark.parametrize("address", [ZERO_ADDRESS, PAYMENT_CHANNEL_ADDRESS])
 def test_account_state_raw(api_method_call, address):
     response = api_method_call('getExtendedAddressInformation', address=address)
     assert response.status_code == 200, response.json()['error']
     data = response.json()
     assert data['ok'] == True
     assert data['result']['@type'] == 'fullAccountState'
-    assert data['result']['account_state']['@type'] == 'raw.accountState'
+    state = data['result']['account_state']
+    assert state['@type'] == 'raw.accountState'
+    assert {'code', 'data', 'frozen_hash'} <= state.keys()
     return
 
 
@@ -141,26 +144,6 @@ def test_account_state_rwallet(api_method_call, address):
     assert data['result']['account_state']['config']['@type'] == 'rwallet.config'
     for item in data['result']['account_state']['config']['limits']:
         assert item['@type'] == 'rwallet.limit'
-    return
-
-
-PCHAN_ADDRESSES = [
-    '0:1748083DA0468FE89CF6C9298B35D355E1FD624DF1EECA826B869CDF2C59D718'
-]
-@pytest.mark.parametrize("address", PCHAN_ADDRESSES)
-def test_account_state_pchan(api_method_call, address):
-    response = api_method_call('getExtendedAddressInformation', address=address)
-    assert response.status_code == 200, response.json()['error']
-    data = response.json()
-    assert data['ok'] == True
-    assert data['result']['@type'] == 'fullAccountState'
-    assert data['result']['account_state']['@type'] == 'pchan.accountState'
-    assert 'config' in data['result']['account_state']
-    assert 'state' in data['result']['account_state']
-    assert 'description' in data['result']['account_state']
-    assert data['result']['account_state']['config']['@type'] == 'pchan.config'
-    possible_states = {'pchan.stateInit', 'pchan.stateClose', 'pchan.statePayout'}
-    assert data['result']['account_state']['state']['@type'] in possible_states
     return
 
 

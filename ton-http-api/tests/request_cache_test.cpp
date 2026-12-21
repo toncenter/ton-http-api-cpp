@@ -97,6 +97,7 @@ void CheckEquivalence(const std::vector<std::string>& inputs) {
 
 void CheckSchemaKeys() {
   CheckEquivalence<schemas::EmptyRequest>({"{}", "{}"});
+  CheckEquivalence<schemas::MasterchainInfoExtRequest>({"{}", R"({"mode":0})", R"({"mode":1})"});
   CheckEquivalence<schemas::DetectHashRequest>(
     {R"({"hash":"0000000000000000000000000000000000000000000000000000000000000000"})",
      R"({"hash":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="})",

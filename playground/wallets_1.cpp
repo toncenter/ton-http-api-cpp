@@ -17,10 +17,6 @@ void test_wallets_1() {
     LOG(INFO) << "manual dns rev 1: " << td::base64_encode(code->get_hash().as_slice());
   }
   {
-    auto code = ton::SmartContractCode::get_code(ton::SmartContractCode::PaymentChannel, -1);
-    LOG(INFO) << "payment channel: " << td::base64_encode(code->get_hash().as_slice());
-  }
-  {
     auto code = ton::SmartContractCode::get_code(ton::SmartContractCode::HighloadWalletV1, -1);
     LOG(INFO) << "highload v1 rev -1: " << td::base64_encode(code->get_hash().as_slice());
   }

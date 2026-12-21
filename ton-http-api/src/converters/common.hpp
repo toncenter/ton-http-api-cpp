@@ -91,57 +91,6 @@ inline schemas::v2::RWalletConfig Convert(const tonlib_api::object_ptr<tonlib_ap
   return result;
 }
 
-inline schemas::v2::PChanConfig Convert(const tonlib_api::object_ptr<tonlib_api::pchan_config>& value) {
-  schemas::v2::PChanConfig result;
-  result.alice_public_key = value->alice_public_key_;
-  result.alice_address = Convert(value->alice_address_);
-  result.bob_public_key = value->bob_public_key_;
-  result.bob_address = Convert(value->bob_address_);
-  result.init_timeout = value->init_timeout_;
-  result.close_timeout = value->close_timeout_;
-  result.channel_id = value->channel_id_;
-  return result;
-}
-
-inline schemas::v2::PChanState Convert(const tonlib_api::object_ptr<tonlib_api::pchan_State>& value) {
-  schemas::v2::PChanState result;
-  ton::tonlib_api::downcast_call(
-    *value.get(),
-    td::overloaded(
-      [&](const tonlib_api::pchan_stateInit& val) {
-        schemas::v2::PChanStateInit res;
-        res.signed_A = val.signed_A_;
-        res.signed_B = val.signed_B_;
-        res.min_A = val.min_A_;
-        res.min_B = val.min_B_;
-        res.expire_at = val.expire_at_;
-        res.A = val.A_;
-        res.B = val.B_;
-        result = res;
-      },
-      [&](const tonlib_api::pchan_stateClose& val) {
-        schemas::v2::PChanStateClose res;
-        res.signed_A = val.signed_A_;
-        res.signed_B = val.signed_B_;
-        res.min_A = val.min_A_;
-        res.min_B = val.min_B_;
-        res.expire_at = val.expire_at_;
-        res.A = val.A_;
-        res.B = val.B_;
-        result = res;
-      },
-      [&](const tonlib_api::pchan_statePayout& val) {
-        schemas::v2::PChanStatePayout res;
-        res.A = val.A_;
-        res.B = val.B_;
-        result = res;
-      },
-      [&](const auto&) { LOG_ERROR() << "Unsupported pchan state type: " << value->get_id(); }
-    )
-  );
-  return result;
-}
-
 inline schemas::v2::AccountState Convert(const tonlib_api::object_ptr<tonlib_api::AccountState>& value) {
   schemas::v2::AccountState result;
   ton::tonlib_api::downcast_call(
@@ -189,13 +138,6 @@ inline schemas::v2::AccountState Convert(const tonlib_api::object_ptr<tonlib_api
         res.unlocked_balance = val.unlocked_balance_;
         res.config = Convert(val.config_);
         result.emplace<schemas::v2::AccountStateRWallet>(res);
-      },
-      [&](const tonlib_api::pchan_accountState& val) {
-        schemas::v2::AccountStatePChan res;
-        res.config = Convert(val.config_);
-        res.state = Convert(val.state_);
-        res.description = val.description_;
-        result.emplace<schemas::v2::AccountStatePChan>(res);
       },
       [&](const tonlib_api::uninited_accountState& val) {
         schemas::v2::AccountStateUninited res;

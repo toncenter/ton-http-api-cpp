@@ -165,20 +165,20 @@ def raw_api_request(endpoint, http_session, request):
 def api_client(endpoint, http_session, request):
     timeout = request.config.getoption("--request-timeout")
 
-    def call(endpoint_method, mode="get", **params):
+    def call(endpoint_method, transport="get", /, **params):
         # Only absent/empty BOCs are allowed: no message can be broadcast.
         if endpoint_method in SEND_METHODS and params.get("boc") not in (None, ""):
             raise AssertionError("Broadcasts are prohibited in this test suite")
         kwargs = {"timeout": (min(3, timeout), timeout)}
-        if mode == "get":
+        if transport == "get":
             return http_session.get(endpoint + endpoint_method, params=params, **kwargs)
-        if mode == "post":
+        if transport == "post":
             return http_session.post(endpoint + endpoint_method, json=params, **kwargs)
-        if mode == "jsonrpc":
+        if transport == "jsonrpc":
             return http_session.post(endpoint + "jsonRPC", json={
                 "jsonrpc": "2.0", "method": endpoint_method, "params": params, "id": 1,
             }, **kwargs)
-        raise AssertionError(f"Unknown transport: {mode}")
+        raise AssertionError(f"Unknown transport: {transport}")
     return call
 
 

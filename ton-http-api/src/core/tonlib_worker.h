@@ -39,6 +39,9 @@ public:
   [[nodiscard]] td::Result<tonlib_api::blocks_getMasterchainInfo::ReturnType> getMasterchainInfo(
     multiclient::SessionPtr session = nullptr
   ) const;
+  [[nodiscard]] td::Result<tonlib_api::blocks_getMasterchainInfoExt::ReturnType> getMasterchainInfoExt(
+    std::int32_t mode, multiclient::SessionPtr session = nullptr
+  ) const;
   [[nodiscard]] td::Result<tonlib_api::blocks_getMasterchainBlockSignatures::ReturnType> getMasterchainBlockSignatures(
     std::int32_t seqno, multiclient::SessionPtr session = nullptr
   ) const;

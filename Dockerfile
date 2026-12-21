@@ -57,7 +57,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt update -y \
     && apt install -y curl libcurl4 libfmt9 libsodium23 libcctz2 libatomic1 libicu74 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/build/ton-http-api/ton-http-api-cpp /usr/bin/
-COPY ton-http-api/static/ /static/
+COPY --from=builder /app/ton-http-api/static/ /static/
 COPY config/static_config.yaml /app/static_config.yaml
 COPY scripts/entrypoint.sh /app/entrypoint.sh
 ENTRYPOINT [ "/app/entrypoint.sh" ]

@@ -13,6 +13,7 @@ ENDPOINT_TESTS = {
     "dnsResolve": "accounts/test_007_dns_resolve.py",
     "getShardAccountCell": "accounts/test_008_get_shard_account_cell.py",
     "getMasterchainInfo": "blocks/test_001_get_masterchainInfo.py",
+    "getMasterchainInfoExt": "blocks/test_010_get_masterchain_info_ext.py",
     "getMasterchainBlockSignatures": "blocks/test_002_get_masterchain_block_signatures.py",
     "getShardBlockProof": "blocks/test_003_get_shard_block_proof.py",
     "getConsensusBlock": "blocks/test_004_get_consensus_block.py",

@@ -85,6 +85,7 @@ set(TON_HTTP_API_CPP_SOURCE
         src/handlers/JsonRpcHandler.cpp
         src/handlers/TonlibHandlerBase.cpp
         src/handlers/blocks/GetMasterchainInfoHandler.cpp
+        src/handlers/blocks/GetMasterchainInfoExtHandler.cpp
         src/handlers/utils/DetectAddressHandler.cpp
         src/handlers/utils/DetectHashHandler.cpp
         src/handlers/utils/PackAddressHandler.cpp
