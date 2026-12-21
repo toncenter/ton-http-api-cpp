@@ -141,7 +141,22 @@
         - libyaml-cpp0.8
         - libboost-locale1.83-dev
         - libjemalloc2
-      "26.04": []
+      "26.04":
+        - librocksdb-dev
+        - libboost-program-options1.83-dev
+        - libboost1.83-dev
+        - libboost-context1.83-dev
+        - libssh2-1-dev
+        - libboost-filesystem1.83-dev
+        - libboost-iostreams1.83-dev
+        - libboost-stacktrace1.83-dev
+        - postgresql-server-dev-16
+        - libboost-coroutine1.83-dev
+        - libboost-regex1.83-dev
+        - libyaml-cpp0.8
+        - libboost-locale1.83-dev
+        - libjemalloc2
+        - libjitterentropy3-dev
   tasks:
     - name: Fail on non-Ubuntu systems
       ansible.builtin.fail:
@@ -341,6 +356,11 @@
                 -DUSERVER_FEATURE_STACK_USAGE_MONITOR=0 \
                 -DUSERVER_FEATURE_CRYPTOPP_BASE64_URL=1 \
                 -DUSERVER_FEATURE_CRYPTOPP_BLAKE2=0 \
+                -DBUILD_SHARED_LIBS=OFF \
+                -DUSERVER_FORCE_DOWNLOAD_RE2=1 \
+                -DUSERVER_FORCE_DOWNLOAD_CURL=ON \
+                -DCMAKE_DISABLE_FIND_PACKAGE_cctz=ON \
+                -DCMAKE_EXE_LINKER_FLAGS=-static \
                 -DBUILD_TON_PLAYGROUND=0 \
                 -DTONLIB_MULTICLIENT_EXAMPLES=0 \
                 -DTON_USE_JEMALLOC=1 > {{ build_dir.path }}/artifacts/cmake.log 2>&1

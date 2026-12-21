@@ -47,14 +47,29 @@ RUN if [ -n "${BUILD_WITH_TON_REPO}" ]; then \
 
 WORKDIR /app/build
 RUN touch /app/suppression_mappings.txt \
-    && cmake -DCMAKE_BUILD_TYPE=Release -DAPI_VERSION_TAG=${API_VERSION_TAG:-2.1} -DTON_USE_STATIC_ZLIB=1 -DUSERVER_USE_STATIC_LIBS=1 -DPORTABLE=1 -GNinja .. \
-    && ninja -j$(nproc)
+    && cmake -DCMAKE_BUILD_TYPE=Release \
+    -DAPI_VERSION_TAG=${API_VERSION_TAG:-2.1} \
+    -DTON_USE_STATIC_ZLIB=1 \
+    -DUSERVER_USE_STATIC_LIBS=1 \
+    -DPORTABLE=1 \
+    -DTON_ARCH= \
+    -DUSERVER_DISABLE_PHDR_CACHE=1 \
+    -DUSERVER_FEATURE_STACK_USAGE_MONITOR=0 \
+    -DUSERVER_FEATURE_CRYPTOPP_BASE64_URL=1 \
+    -DUSERVER_FEATURE_CRYPTOPP_BLAKE2=0 \
+    -DTON_USE_JEMALLOC=1 \
+    -DBUILD_SHARED_LIBS=0 \
+    -DUSERVER_FORCE_DOWNLOAD_RE2=1 \
+    -DUSERVER_FORCE_DOWNLOAD_CURL=1 \
+    -DCMAKE_DISABLE_FIND_PACKAGE_cctz=1 \
+    -DCMAKE_EXE_LINKER_FLAGS=-static \
+    -GNinja .. && ninja -j$(nproc)
 # end builder
 
 
 FROM ubuntu:24.04 AS http-api-cpp
 RUN DEBIAN_FRONTEND=noninteractive apt update -y \
-    && apt install -y curl libcurl4 libfmt9 libsodium23 libcctz2 libatomic1 libicu74 \
+    && apt install -y curl \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /app/build/ton-http-api/ton-http-api-cpp /usr/bin/
 COPY --from=builder /app/ton-http-api/static/ /static/

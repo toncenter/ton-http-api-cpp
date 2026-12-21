@@ -29,7 +29,12 @@ MultiClient::MultiClient(MultiClientConfig config, std::unique_ptr<ResponseCallb
 }
 
 MultiClient::~MultiClient() {
-  scheduler_->stop();
+  // Scheduler::stop() would run the event loop concurrently with scheduler_thread_.
+  scheduler_->run_in_context([this] {
+    client_.reset();
+    td::actor::SchedulerContext::get().stop();
+  });
+  scheduler_thread_.join();
 }
 
 td::Result<std::string> MultiClient::send_request_json(RequestJson req) const {
